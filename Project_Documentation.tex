@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{parskip}
+\usepackage{hyperref}
+
+% Numbered by section, all sharing one counter.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\title{\textbf{Predictive Modeling}}
+\author{Alessandro Ravanelli \\
+  \small\textit{alessandroravanelli8@gmail.com} \\[4pt]
+  \small Data Science student at Ca' Foscari University of Venice, \\
+  \small interested in quantitative finance and machine learning.}
+
+
+\begin{document}
+\maketitle
+\tableofcontents
+\bigskip
+
+\section{How Linear Regression Models Work}
+A linear regression model describes the relationship between a scalar response
+$y$ and one or more explanatory variables $x_1, \dots, x_d$ as a linear
+combination. The model is called \emph{simple} when it has a single explanatory
+variable and \emph{multiple} when it has more. In formula:
+\[
+  y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_d x_d + \varepsilon,
+\]
+where the coefficients $\beta_j$ are unknown and are estimated from the data,
+and $\varepsilon$ is a random error term. The model does not predict $y$
+exactly; instead, it estimates its conditional mean $\mathbb{E}[y \mid x]$,
+i.e.\ the expected value of $y$ given the observed features $x$.
+
+\subsection{Project Correlation}
+The goal of this project is to implement, from scratch in C, a linear regression
+model that predicts the median house value of a district using the
+\emph{California Housing} dataset (20{,}640 districts, 1990 U.S.\ Census).
+Each district is described by eight features:
+\begin{itemize}
+  \item longitude and latitude;
+  \item median age of the houses;
+  \item total number of rooms;
+  \item total number of bedrooms;
+  \item population;
+  \item number of households;
+  \item median household income (in tens of thousands of dollars).
+\end{itemize}
+The target variable is the median house value, expressed in U.S.\ dollars.
+\subsection{Reducing the Error}
+Since the data contains random noise,no choice of coefficients can predict $y$
+exactly. We therefore look for the coefficients that make the prediction error
+as small as possible. The error is measured by the \emph{mean squared error}:
+\[
+  L(\mathbf{w}) = \frac{1}{n}\sum_{i=1}^{n} (\hat{y}_i - y_i)^2
+               = \frac{1}{n}\,\lVert X\mathbf{w} - \mathbf{y} \rVert^2 .
+\]
+Squaring makes every error positive, penalises large errors more heavily, and
+makes $L$ smooth and convex, so it has a single global minimum. This minimum
+can be found either iteratively, with \emph{gradient descent},
+\[
+  \mathbf{w} \leftarrow \mathbf{w} - \alpha \,\nabla L(\mathbf{w}),
+  \qquad
+  \nabla L(\mathbf{w}) = \frac{2}{n} X^\top (X\mathbf{w} - \mathbf{y}),
+\]
+or directly, by solving the normal equations $X^\top X \mathbf{w} = X^\top \mathbf{y}$.
+\subsection{Finding the Minimum}
+The gradient of the loss tells us in which direction $L$ increases the fastest:
+\[
+  \nabla L(\mathbf{w}) = \frac{2}{n} X^\top (X\mathbf{w} - \mathbf{y}).
+\]
+To reduce the loss, we repeatedly move the weights a small step in the opposite
+direction (\emph{gradient descent}):
+\[
+  \mathbf{w} \leftarrow \mathbf{w} - \alpha \, \nabla L(\mathbf{w}),
+\]
+where $\alpha$ is the learning rate. Since $L$ is convex, this process converges
+to its unique minimum, where $\nabla L = 0$. The smaller $L$ gets, the better
+the model fits the training data.
+\end{document}
