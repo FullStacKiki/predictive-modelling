@@ -38,7 +38,7 @@ and $\varepsilon$ is a random error term. The model does not predict $y$
 exactly; instead, it estimates its conditional mean $\mathbb{E}[y \mid x]$,
 i.e.\ the expected value of $y$ given the observed features $x$.
 
-\subsection{Project Correlation}
+\subsection{Project Goal}
 The goal of this project is to implement, from scratch in C, a linear regression
 model that predicts the median house value of a district using the
 \emph{California Housing} dataset (20{,}640 districts, 1990 U.S.\ Census).
@@ -54,31 +54,31 @@ Each district is described by eight features:
 \end{itemize}
 The target variable is the median house value, expressed in U.S.\ dollars.
 \subsection{Reducing the Error}
-Since the data contains random noise,no choice of coefficients can predict $y$
+Since the data contains random noise, no choice of coefficients can predict $y$
 exactly. We therefore look for the coefficients that make the prediction error
 as small as possible. The error is measured by the \emph{mean squared error}:
 \[
-  L(\mathbf{w}) = \frac{1}{n}\sum_{i=1}^{n} (\hat{y}_i - y_i)^2
-               = \frac{1}{n}\,\lVert X\mathbf{w} - \mathbf{y} \rVert^2 .
+  L(\mathbf{\beta}) = \frac{1}{n}\sum_{i=1}^{n} (\hat{y}_i - y_i)^2
+               = \frac{1}{n}\,\lVert X\mathbf{\beta} - \mathbf{y} \rVert^2 .
 \]
 Squaring makes every error positive, penalises large errors more heavily, and
 makes $L$ smooth and convex, so it has a single global minimum. This minimum
 can be found either iteratively, with \emph{gradient descent},
 \[
-  \mathbf{w} \leftarrow \mathbf{w} - \alpha \,\nabla L(\mathbf{w}),
+  \mathbf{\beta} \leftarrow \mathbf{\beta} - \alpha \,\nabla L(\mathbf{\beta}),
   \qquad
-  \nabla L(\mathbf{w}) = \frac{2}{n} X^\top (X\mathbf{w} - \mathbf{y}),
+  \nabla L(\mathbf{\beta}) = \frac{2}{n} X^\top (X\mathbf{\beta} - \mathbf{y}),
 \]
-or directly, by solving the normal equations $X^\top X \mathbf{w} = X^\top \mathbf{y}$.
+or directly, by solving the normal equations $X^\top X \mathbf{\beta} = X^\top \mathbf{y}$.
 \subsection{Finding the Minimum}
 The gradient of the loss tells us in which direction $L$ increases the fastest:
 \[
-  \nabla L(\mathbf{w}) = \frac{2}{n} X^\top (X\mathbf{w} - \mathbf{y}).
+  \nabla L(\mathbf{\beta}) = \frac{2}{n} X^\top (X\mathbf{\beta} - \mathbf{y}).
 \]
 To reduce the loss, we repeatedly move the weights a small step in the opposite
 direction (\emph{gradient descent}):
 \[
-  \mathbf{w} \leftarrow \mathbf{w} - \alpha \, \nabla L(\mathbf{w}),
+  \mathbf{\beta} \leftarrow \mathbf{\beta} - \alpha \, \nabla L(\mathbf{\beta}),
 \]
 where $\alpha$ is the learning rate. Since $L$ is convex, this process converges
 to its unique minimum, where $\nabla L = 0$. The smaller $L$ gets, the better
