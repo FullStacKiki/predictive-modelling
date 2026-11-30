@@ -62,14 +62,7 @@ as small as possible. The error is measured by the \emph{mean squared error}:
                = \frac{1}{n}\,\lVert X\mathbf{\beta} - \mathbf{y} \rVert^2 .
 \]
 Squaring makes every error positive, penalises large errors more heavily, and
-makes $L$ smooth and convex, so it has a single global minimum. This minimum
-can be found either iteratively, with \emph{gradient descent},
-\[
-  \mathbf{\beta} \leftarrow \mathbf{\beta} - \alpha \,\nabla L(\mathbf{\beta}),
-  \qquad
-  \nabla L(\mathbf{\beta}) = \frac{2}{n} X^\top (X\mathbf{\beta} - \mathbf{y}),
-\]
-or directly, by solving the normal equations $X^\top X \mathbf{\beta} = X^\top \mathbf{y}$.
+makes $L$ smooth and convex, so it has a single global minimum.
 \subsection{Finding the Minimum}
 The gradient of the loss tells us in which direction $L$ increases the fastest:
 \[
